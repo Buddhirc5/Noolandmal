@@ -12,28 +12,28 @@ export const guides: Guide[] = [
     slug: "custom-dress-cost-sri-lanka",
     title: "How much does a custom dress cost in Sri Lanka?",
     description: "A practical breakdown of made-to-order dress prices in Sri Lanka — what you pay for fabric, design details, size and timing.",
-    updated: "2026-11-24",
+    updated: "2026-12-06",
     sections: [
       {
         h: "The short answer",
         p: [
-          "At Nool & Mal, a tailored saree blouse starts around LKR 5,500, a hand-crocheted top around LKR 6,500 and an everyday cotton frock around LKR 8,900. Party and occasion gowns usually land between LKR 15,000 and LKR 45,000, and heavily embellished bridal sets start from about LKR 58,000.",
+          "At Nool & Mal, a tailored top starts around LKR 2,500 and a party dress around LKR 4,000. Evening gowns usually land between LKR 7,000 and LKR 9,500, sarees between LKR 9,000 and LKR 10,800, and a full lehenga set starts from about LKR 18,000.",
           "Prices elsewhere in Sri Lanka vary with the tailor's experience, but the same factors drive them everywhere.",
         ],
       },
       {
         h: "What makes up the price",
         p: [
-          "Fabric is the biggest variable. Cotton and crepe are the most affordable; satin, silk blends, brocade and hand-finished sequin net cost more — sometimes LKR 5,000–9,000 more for the same design.",
-          "Details are priced by the work they take: a lace hem trim adds a few thousand rupees; bodice beadwork or hand embroidery can add LKR 6,000–8,500. Lining is priced by the metre of fabric a design uses.",
+          "The design itself is the biggest variable: each piece is made in its own fabric, so a satin or sequin gown costs more than a linen top. Colours never cost extra.",
+          "Extra details are priced by the work they take — added beadwork, embroidery or a longer train is agreed with you on WhatsApp and included in one final quotation.",
           "Detailed patterns take longer to make, and a date sooner than a week may carry a rush charge — agreed in your quotation.",
         ],
       },
       {
         h: "How to keep it within budget",
         p: [
-          "Choose one statement detail instead of several. Cotton or crepe in a rich colour looks expensive without the satin price. And give yourself one to three weeks so you avoid rush fees.",
-          "Our customiser shows the price change of every option before you choose it, so you can try combinations and see the total instantly.",
+          "Choose one statement detail instead of several, and give yourself one to three weeks so you avoid rush charges.",
+          "Every design shows its starting price up front, and your quotation lists exactly what's included before you pay anything.",
         ],
       },
     ],

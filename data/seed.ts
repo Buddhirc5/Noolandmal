@@ -262,7 +262,7 @@ const designSeeds: DesignSeed[] = [
       occasions: ["Homecoming", "Engagement", "Party"],
       description:
         "A strapless satin mini dress with a hand-sculpted leaf appliqué cascading across the bodice, a floor-length tulle overskirt, matching stole and a corset lace-up back.",
-      base_price: 24500,
+      base_price: 7000,
       fabric_metres: 4.5,
       default_fabric: "satin",
       fabric_keys: ["satin", "silk-blend", "crepe"],
@@ -282,7 +282,7 @@ const designSeeds: DesignSeed[] = [
       occasions: ["Party", "Wedding"],
       description:
         "A fitted V-neck sequin gown on fine straps with a satin waistband and a sweeping side drape that becomes a train at the back. Lace-up corset back.",
-      base_price: 32000,
+      base_price: 9500,
       fabric_metres: 4,
       default_fabric: "sequin-net",
       fabric_keys: ["sequin-net", "satin", "crepe"],
@@ -302,7 +302,7 @@ const designSeeds: DesignSeed[] = [
       occasions: ["Wedding", "Engagement", "Festival"],
       description:
         "A ready-to-wear saree: satin flared skirt and sleeveless V-neck blouse with a floral lace drape stitched in place. No pleating, no pins.",
-      base_price: 38500,
+      base_price: 10000,
       fabric_metres: 6,
       default_fabric: "satin",
       fabric_keys: ["satin", "silk-blend", "crepe"],
@@ -322,7 +322,7 @@ const designSeeds: DesignSeed[] = [
       occasions: ["Party", "Homecoming"],
       description:
         "A sleek ankle-length column dress with a soft sweetheart neckline, fine straps that cross into long ties and a dramatic open back.",
-      base_price: 14500,
+      base_price: 8000,
       fabric_metres: 3,
       default_fabric: "jersey",
       fabric_keys: ["jersey", "crepe", "satin"],
@@ -342,7 +342,7 @@ const designSeeds: DesignSeed[] = [
       occasions: ["Wedding", "Engagement", "Festival"],
       description:
         "A V-neck crop blouse and flared tulle lehenga skirt covered in hand-placed 3D fabric flowers with beaded vines.",
-      base_price: 58000,
+      base_price: 18000,
       fabric_metres: 7,
       default_fabric: "tulle",
       fabric_keys: ["tulle", "satin", "silk-blend"],
@@ -362,7 +362,7 @@ const designSeeds: DesignSeed[] = [
       occasions: ["Wedding", "Party", "Engagement"],
       description:
         "A one-shoulder satin mermaid gown with a beaded bodice, a sheer beaded lace front panel and a floor-sweeping tulle cape.",
-      base_price: 42000,
+      base_price: 8500,
       fabric_metres: 5,
       default_fabric: "satin",
       fabric_keys: ["satin", "silk-blend", "crepe"],
@@ -474,7 +474,7 @@ const designSeeds: DesignSeed[] = [
       occasions: ["Party", "Homecoming"],
       description:
         "A knee-length satin fit-and-flare dress with an asymmetric neckline and a bodice of hand-sewn sequin rays fanning out from the waist. Gathered full skirt, concealed back zip.",
-      base_price: 18500,
+      base_price: 4000,
       fabric_metres: 3.5,
       default_fabric: "satin",
       fabric_keys: ["satin", "silk-blend", "crepe"],
@@ -494,7 +494,7 @@ const designSeeds: DesignSeed[] = [
       occasions: ["Wedding", "Engagement", "Party"],
       description:
         "A pre-draped saree with a peplum front drape and silver-trimmed pallu over a column skirt embroidered with flowing silver vines. V-neck blouse with sheer puff sleeves and embroidered cuffs.",
-      base_price: 42000,
+      base_price: 9750,
       fabric_metres: 6,
       default_fabric: "crepe",
       fabric_keys: ["crepe", "silk-blend", "satin"],
@@ -514,7 +514,7 @@ const designSeeds: DesignSeed[] = [
       occasions: ["Wedding", "Engagement"],
       description:
         "A soft net saree covered in gold-thread floral embroidery with a scalloped lace border, worn with a sleeveless high-neck sheer lace blouse.",
-      base_price: 46000,
+      base_price: 10800,
       fabric_metres: 6.5,
       default_fabric: "tulle",
       fabric_keys: ["tulle", "silk-blend", "satin"],
@@ -534,7 +534,7 @@ const designSeeds: DesignSeed[] = [
       occasions: ["Office", "Casual"],
       description:
         "A sleeveless boat-neck linen top with a fitted bodice and a box-pleated peplum. Back zip. Lovely with wide-leg trousers — ask us to make a matching pair.",
-      base_price: 6900,
+      base_price: 2500,
       fabric_metres: 1.4,
       default_fabric: "linen",
       fabric_keys: ["linen", "cotton", "crepe"],
@@ -574,7 +574,7 @@ const designSeeds: DesignSeed[] = [
       occasions: ["Wedding", "Festival", "Office"],
       description:
         "A soft textured saree edged with frills along the pallu and hem, paired with a long-sleeve sheer lace blouse in a deeper lilac.",
-      base_price: 28500,
+      base_price: 9000,
       fabric_metres: 6,
       default_fabric: "cotton",
       fabric_keys: ["cotton", "crepe", "silk-blend"],
