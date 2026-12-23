@@ -1,13 +1,19 @@
 "use client";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2 } from "lucide-react";
-import { creatorSchema, FOLLOWER_RANGES, PLATFORMS, type CreatorInput } from "@/lib/creator";
+import type { CreatorInput } from "@/lib/creator";
+import { FOLLOWER_RANGES, PLATFORMS } from "@/lib/creator-options";
+import { lazyResolver } from "@/lib/lazy-resolver";
 import { waLink } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { creatorProgram } from "@/config/site";
 import { PhoneHint } from "@/components/ui/PhoneHint";
+
+const resolver = lazyResolver<CreatorInput>(async () => {
+  const [{ zodResolver }, { creatorSchema }] = await Promise.all([import("@hookform/resolvers/zod"), import("@/lib/creator")]);
+  return zodResolver(creatorSchema);
+});
 
 export function CreatorForm({ designs }: { designs: string[] }) {
   const [done, setDone] = useState<{ code: string; values: CreatorInput } | null>(null);
@@ -17,7 +23,7 @@ export function CreatorForm({ designs }: { designs: string[] }) {
     handleSubmit,
     watch,
     formState: { errors, isSubmitting },
-  } = useForm<CreatorInput>({ resolver: zodResolver(creatorSchema), defaultValues: { email: "", design: "", videoUrl: "", notes: "" } });
+  } = useForm<CreatorInput>({ resolver, defaultValues: { email: "", design: "", videoUrl: "", notes: "" } });
 
   async function onSubmit(values: CreatorInput) {
     setServerError(null);

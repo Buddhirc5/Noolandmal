@@ -1,4 +1,6 @@
 import "server-only";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 import { flowerSvg } from "@/components/brand/flower";
 import sharp from "sharp";
@@ -15,9 +17,11 @@ export async function designPhotoDataUri(bundle: DesignBundle, sel?: Selections)
   const src = version?.images[0] ?? (main ? design.color_images[main]?.[0] : undefined) ?? design.images[0];
   if (!src) return undefined;
   try {
-    const res = await fetch(new URL(src, site.url));
-    if (!res.ok) return undefined;
-    const png = await sharp(Buffer.from(await res.arrayBuffer())).resize(420, 630, { fit: "cover", position: "top" }).png().toBuffer();
+    // on disk while the site is being built, over the network once it is deployed
+    const file = src.startsWith("/") ? await readFile(path.join(/*turbopackIgnore: true*/ process.cwd(), "public", src)).catch(() => null) : null;
+    const res = file ? null : await fetch(new URL(src, site.url));
+    if (res && !res.ok) return undefined;
+    const png = await sharp(file ?? Buffer.from(await res!.arrayBuffer())).resize(420, 630, { fit: "cover", position: "top" }).png().toBuffer();
     return `data:image/png;base64,${png.toString("base64")}`;
   } catch {
     return undefined;

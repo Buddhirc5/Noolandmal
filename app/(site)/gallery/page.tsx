@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
-import Image from "next/image";
+import { Photo } from "@/components/ui/Photo";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { CtaBand } from "@/components/ui/CtaBand";
+import { pageMeta } from "@/lib/seo";
 import { listGallery } from "@/lib/server/gallery";
 
-export const metadata: Metadata = {
-  title: "Gallery — dresses made for real customers",
-  description: "Finished made-to-order dresses, gowns and sarees from the Nool & Mal studio in Kotte, Sri Lanka — each one cut and fitted for a real customer.",
-  alternates: { canonical: "/gallery" },
-};
+export const revalidate = 3600;
+export const metadata = pageMeta({
+  title: "Gallery: finished made-to-order dresses",
+  description: "Finished dresses, gowns and sarees from the Nool & Mal studio in Kotte, Sri Lanka, each one cut, sewn and fitted for one customer.",
+  path: "/gallery",
+});
 
 export default async function Gallery() {
   const items = await listGallery();
@@ -22,7 +23,7 @@ export default async function Gallery() {
             <li key={g.id}>
               <Link href={`/gallery/${g.slug}`} className="group card lift block overflow-hidden p-2.5">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-surface-2">
-                  <Image src={g.images[0]} alt={g.title} fill priority={i < 3} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" quality={70} className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+                  <Photo src={g.images[0]} alt={g.title} priority={i < 3} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover object-top hover-zoom" />
                   {g.images.length > 1 && <span className="badge absolute top-3 right-3 bg-paper/95">{g.images.length} photos</span>}
                 </div>
                 <div className="px-2.5 pt-4 pb-2">

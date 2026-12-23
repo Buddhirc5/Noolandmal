@@ -10,10 +10,12 @@ import { useT } from "@/components/I18nProvider";
 import { LanguageToggle } from "./LanguageToggle";
 
 /** Floating dark pill navigation (ceynk.lk style) in Nool & Mal colours. */
-export function Header({ signedIn, accountsEnabled }: { signedIn: boolean; accountsEnabled: boolean }) {
+export function Header() {
   const t = useT();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  // stays on the page for a moment after closing so the menu can animate out
+  const [mounted, setMounted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -24,17 +26,19 @@ export function Header({ signedIn, accountsEnabled }: { signedIn: boolean; accou
   }, []);
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
+    if (open) return setMounted(true);
+    const id = setTimeout(() => setMounted(false), 200);
+    return () => clearTimeout(id);
+  }, [open]);
+  useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const accountHref = signedIn || !accountsEnabled ? "/account" : "/login";
-  const accountLabel = signedIn ? t("nav.account") : accountsEnabled ? t("nav.login") : t("nav.account");
-
   return (
-    <header className="pointer-events-none sticky top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
+    <header style={{ viewTransitionName: "site-header" }} className="pointer-events-none sticky top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
       <div
         className={`pointer-events-auto mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 rounded-full bg-green-900/95 pr-2 pl-4 text-white backdrop-blur-md transition-shadow duration-200 sm:h-16 sm:pl-6 ${
           scrolled ? "shadow-[0_12px_32px_-12px_rgb(20_32_28/0.55)]" : ""
@@ -59,8 +63,8 @@ export function Header({ signedIn, accountsEnabled }: { signedIn: boolean; accou
           })}
         </nav>
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <Link href={accountHref} className="hidden rounded-full px-3 py-2 text-[15px] font-medium text-white hover:bg-white/10 sm:inline-flex">
-            {accountLabel}
+          <Link href="/account" className="hidden rounded-full px-3 py-2 text-[15px] font-medium text-white hover:bg-white/10 sm:inline-flex">
+            {t("nav.account")}
           </Link>
           <Link href="/wishlist" aria-label={t("nav.wishlist")} className="relative inline-flex size-10 items-center justify-center rounded-full text-white hover:bg-white/10 sm:size-11">
             <Heart className="size-5" aria-hidden />
@@ -77,10 +81,10 @@ export function Header({ signedIn, accountsEnabled }: { signedIn: boolean; accou
         </div>
       </div>
 
-      {open && (
-        <div className="pointer-events-auto fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-          <button className="absolute inset-0 bg-night/50 backdrop-blur-sm" aria-label="Close menu" onClick={() => setOpen(false)} />
-          <div id="mobile-nav" className="absolute inset-x-3 top-3 animate-fade-up rounded-[28px] bg-green-900 p-5 text-white shadow-2xl">
+      {(open || mounted) && (
+        <div data-closing={!open || undefined} className="menu-layer pointer-events-auto fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+          <button className="menu-backdrop absolute inset-0 bg-night/60" aria-label="Close menu" onClick={() => setOpen(false)} />
+          <div id="mobile-nav" className="menu-panel absolute inset-x-3 top-3 max-h-[calc(100dvh-24px)] overflow-y-auto overscroll-contain rounded-[28px] bg-green-900 p-5 text-white shadow-2xl">
             <div className="flex items-center justify-between">
               <Logo variant="mono" size={26} className="text-white [&_span]:text-[1.4rem]" />
               <button type="button" className="inline-flex size-11 items-center justify-center rounded-full hover:bg-white/10" onClick={() => setOpen(false)}>
@@ -98,8 +102,8 @@ export function Header({ signedIn, accountsEnabled }: { signedIn: boolean; accou
             <div className="mt-6 flex flex-col gap-3">
               <LanguageToggle dark className="self-start" />
               <div className="grid grid-cols-2 gap-2">
-                <Link href={accountHref} className="btn border border-white/25 text-white hover:bg-white/10">
-                  {accountLabel}
+                <Link href="/account" className="btn border border-white/25 text-white hover:bg-white/10">
+                  {t("nav.account")}
                 </Link>
                 <Link href="/collection" className="btn-gold">
                   {t("cta.start")}

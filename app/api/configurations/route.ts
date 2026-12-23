@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { optionalPhoneField } from "@/lib/phone";
-import { selectionsSchema } from "@/lib/selections";
+import { optionalPhoneField } from "@/lib/phone-schema";
+import { selectionsSchema } from "@/lib/selections-schema";
 import { createConfiguration, ServiceError } from "@/lib/server/orders";
-import { getGuestId, getUser } from "@/lib/server/auth";
+import { ensureGuestId, getUser } from "@/lib/server/auth";
 import { rateLimit } from "@/lib/server/rate-limit";
 
 const body = z.object({
@@ -21,7 +21,7 @@ export async function POST(req: Request) {
   if (!parsed.success) return NextResponse.json({ error: "Invalid request", details: parsed.error.issues.map((i) => i.message) }, { status: 400 });
   try {
     const user = await getUser();
-    const { config } = await createConfiguration({ ...parsed.data, guestId: await getGuestId(), userId: user?.id ?? null });
+    const { config } = await createConfiguration({ ...parsed.data, guestId: await ensureGuestId(), userId: user?.id ?? null });
     return NextResponse.json({ code: config.code, min: config.price_min, max: config.price_max, total: config.price_total }, { status: 201 });
   } catch (e) {
     if (e instanceof ServiceError) return NextResponse.json({ error: e.message, details: e.details }, { status: e.status });

@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
-import { customRequestSchema, MAX_PHOTOS } from "@/lib/custom-request";
+import { customRequestSchema } from "@/lib/custom-request";
+import { MAX_PHOTOS } from "@/lib/custom-request-options";
 import { createCustomRequest, ServiceError } from "@/lib/server/orders";
 import { UploadError } from "@/lib/server/images";
-import { getGuestId, getUser } from "@/lib/server/auth";
+import { ensureGuestId, getUser } from "@/lib/server/auth";
 import { rateLimit } from "@/lib/server/rate-limit";
 
 export async function POST(req: Request) {
@@ -32,7 +33,7 @@ export async function POST(req: Request) {
       notes: v.notes ?? "",
       sizeNotes: v.sizeNotes ?? "",
       files,
-      guestId: await getGuestId(),
+      guestId: await ensureGuestId(),
       userId: user?.id ?? null,
     });
     return NextResponse.json({ code: order.code, path: `/r/${order.code}?k=${order.access_key}`, photoCount: fileCount }, { status: 201 });

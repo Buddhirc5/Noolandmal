@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { pageMeta } from "@/lib/seo";
 import { loadSettings } from "@/lib/server/catalog";
 
-export const metadata: Metadata = {
+export const revalidate = 3600;
+export const metadata = pageMeta({
   title: "Terms and conditions",
-  description: "Nool & Mal terms for made-to-order clothing: starting prices and quotations, colour and fabric availability, making times, rush orders, advance payments, measurements and fittings.",
-  alternates: { canonical: "/terms" },
-};
+  description: "How orders work at Nool & Mal: starting prices, quotations, the advance payment, making time, colours, measurements, changes and delivery.",
+  path: "/terms",
+});
 
 export default async function Terms() {
   const s = await loadSettings();
@@ -14,7 +15,7 @@ export default async function Terms() {
     [
       "Prices and quotations",
       [
-        "Prices on the website are starting prices for each design as shown. Extra details, fabric upgrades and other changes are discussed on WhatsApp and priced in your quotation.",
+        "Prices on the website are starting prices for each design as shown. Extra details and other changes are discussed on WhatsApp and priced in your quotation.",
         "Choosing a colour does not cost extra.",
         `Once we send your final quotation, the price and details do not change. Quotations are valid for ${s.quote_valid_days} days.`,
       ],

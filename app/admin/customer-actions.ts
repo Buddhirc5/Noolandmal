@@ -5,7 +5,7 @@ import { requireAdmin } from "@/lib/server/auth";
 import { ServiceError } from "@/lib/server/orders";
 import { changeCustomerPhone, lookupCustomer, updateCustomer } from "@/lib/server/customers";
 import { createDocument, deleteDocument } from "@/lib/server/documents";
-import { optionalPhoneField } from "@/lib/phone";
+import { optionalPhoneField } from "@/lib/phone-schema";
 
 type Result = { ok: true; message?: string; data?: unknown } | { ok: false; error: string };
 const fail = (e: unknown): Result => ({ ok: false, error: e instanceof z.ZodError ? e.issues.map((i) => i.message).join("; ") : e instanceof ServiceError ? e.message : "Unexpected error" });

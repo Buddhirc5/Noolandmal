@@ -57,7 +57,7 @@ const en = {
   "faq.title": "Everything you need to *know*",
   "closing.title": "Ready to design your *dress*?",
   "closing.sub": "It takes about two minutes. No account needed.",
-  "footer.made": "Made to order in Colombo, Sri Lanka.",
+  "footer.made": "Made to order in Kotte, Sri Lanka.",
   "footer.shop": "Shop",
   "footer.help": "Help",
   "footer.company": "Company",

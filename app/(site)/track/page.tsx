@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { TrackForm } from "@/components/order/TrackForm";
+import { pageMeta } from "@/lib/seo";
 import { normalizeCode } from "@/lib/codes";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Track your order",
-  description: "Check the status of your Nool & Mal order with your design code and phone number.",
-  alternates: { canonical: "/track" },
-};
+  description: "Follow your Nool & Mal order from quotation to fitting with your design code and mobile number.",
+  path: "/track",
+});
 
 export default async function TrackPage({ searchParams }: PageProps<"/track">) {
   const { code } = await searchParams;

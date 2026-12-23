@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import { Photo } from "@/components/ui/Photo";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/format";
 
@@ -59,7 +59,7 @@ export function ReelStack({ reels }: { reels: Reel[] }) {
               transform: open ? `translateX(calc(-50% + ${x}%)) rotate(${rot}deg) scale(${scale})` : `translateX(-50%) translateY(30px) scale(0.9)`,
             }}
           >
-            <Image key={src} src={src} alt="" fill sizes="(max-width: 640px) 230px, 300px" className={cn("object-cover object-top", motion && "animate-reel-zoom")} />
+            <Photo key={src} src={src} alt="" sizes="(max-width: 640px) 230px, 300px" className={cn("object-cover object-top", motion && "animate-reel-zoom")} />
             <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/45 to-transparent" />
             <div className="absolute inset-x-3 top-3 flex gap-1">
               {r.images.map((_, j) => (

@@ -38,7 +38,7 @@ export default async function SavedDesignPage({ params }: PageProps<"/d/[code]">
           Track this order
         </Link>
       </div>
-      <Customiser bundle={bundle} catalog={publicCatalog(catalog)} initial={selections} queueWeeks={weeks} savedCode={config.code} syncUrl={false} />
+      <Customiser bundle={bundle} catalog={publicCatalog(catalog)} initial={selections} queueWeeks={weeks} now={new Date().toISOString()} savedCode={config.code} syncUrl={false} />
     </div>
   );
 }

@@ -1,24 +1,28 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { Photo } from "@/components/ui/Photo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getGalleryItem, listGallery } from "@/lib/server/gallery";
 import { getDesignBundle } from "@/lib/server/catalog";
-import { JsonLd } from "@/components/JsonLd";
+import { BUSINESS_ID, DESIGNER_ID, JsonLd } from "@/components/JsonLd";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { pageMeta } from "@/lib/seo";
 import { PhotoGrid } from "@/components/ui/PhotoGrid";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { site } from "@/config/site";
 import { waLink } from "@/lib/whatsapp";
 
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  return (await listGallery()).map((g) => ({ slug: g.slug }));
+}
+
 export async function generateMetadata({ params }: PageProps<"/gallery/[slug]">): Promise<Metadata> {
   const g = await getGalleryItem((await params).slug);
-  if (!g || !g.published) return { title: "Gallery" };
-  return {
-    title: `${g.title} — made to order`,
-    description: g.story.slice(0, 155),
-    alternates: { canonical: `/gallery/${g.slug}` },
-    openGraph: { images: [{ url: g.images[0] }] },
-  };
+  if (!g || !g.published) return { title: "Gallery", robots: { index: false } };
+  const text = g.story.length > 155 ? `${g.story.slice(0, 152).replace(/\s+\S*$/, "")}…` : g.story;
+  return pageMeta({ title: `${g.title}, made to order`, description: text, path: `/gallery/${g.slug}`, image: { url: g.images[0], alt: g.title } });
 }
 
 export default async function GalleryPiece({ params }: PageProps<"/gallery/[slug]">) {
@@ -28,9 +32,7 @@ export default async function GalleryPiece({ params }: PageProps<"/gallery/[slug
   const more = others.filter((x) => x.id !== g.id).slice(0, 3);
   return (
     <div className="container-x py-10 md:py-14">
-      <Link href="/gallery" className="text-sm text-muted hover:text-ink">
-        ← Gallery
-      </Link>
+      <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Gallery", url: "/gallery" }, { name: g.title, url: `/gallery/${g.slug}` }]} />
       <div className="mt-6 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14">
         <PhotoGrid images={g.images} alt={g.title} />
         <div className="lg:sticky lg:top-28 lg:self-start">
@@ -61,7 +63,7 @@ export default async function GalleryPiece({ params }: PageProps<"/gallery/[slug
               <li key={m.id}>
                 <Link href={`/gallery/${m.slug}`} className="card lift block overflow-hidden p-2">
                   <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-surface-2">
-                    <Image src={m.images[0]} alt={m.title} fill sizes="(max-width: 640px) 100vw, 33vw" quality={65} className="object-cover object-top" />
+                    <Photo src={m.images[0]} alt={m.title} sizes="(max-width: 640px) 100vw, 33vw" className="object-cover object-top" />
                   </div>
                   <p className="px-2 pt-3 pb-1 font-medium">{m.title}</p>
                 </Link>
@@ -77,8 +79,8 @@ export default async function GalleryPiece({ params }: PageProps<"/gallery/[slug
           name: g.title,
           description: g.story,
           image: g.images.map((i) => `${site.url}${i}`),
-          creator: { "@type": "Person", name: site.designer },
-          publisher: { "@type": "Organization", name: site.name, url: site.url },
+          creator: { "@type": "Person", "@id": DESIGNER_ID, name: site.designer },
+          publisher: { "@id": BUSINESS_ID },
         }}
       />
     </div>

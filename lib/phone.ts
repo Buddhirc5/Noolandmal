@@ -2,7 +2,6 @@
 // Sri Lankan mobiles are accepted however people type them (0771234567,
 // 077 123 4567, 771234567, +94 77 123 4567) and stored as 94771234567.
 // Numbers from other countries must start with + and the country code.
-import { z } from "zod";
 
 export type PhoneResult = { ok: true; e164: string; display: string } | { ok: false; error: string };
 
@@ -36,26 +35,3 @@ export function parsePhone(input: string): PhoneResult {
     };
   return { ok: true, e164: d, display: `+94 ${d.slice(2, 4)} ${d.slice(4, 7)} ${d.slice(7)}` };
 }
-
-/** Required phone field for zod schemas (keeps what was typed; normalise on save). */
-export const phoneField = (message?: string) =>
-  z
-    .string()
-    .trim()
-    .max(24)
-    .superRefine((v, ctx) => {
-      const r = parsePhone(v);
-      if (!r.ok) ctx.addIssue({ code: "custom", message: v ? r.error : (message ?? r.error) });
-    });
-
-/** Optional phone field: empty is fine, anything typed must be valid. */
-export const optionalPhoneField = () =>
-  z
-    .string()
-    .trim()
-    .max(24)
-    .superRefine((v, ctx) => {
-      if (!v) return;
-      const r = parsePhone(v);
-      if (!r.ok) ctx.addIssue({ code: "custom", message: r.error });
-    });

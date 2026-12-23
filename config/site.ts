@@ -6,13 +6,14 @@ export const site = {
   name: "Nool & Mal",
   tagline: "Made to order · Sri Lanka",
   description:
-    "Nool & Mal is a family-run made-to-order fashion label in Colombo, Sri Lanka. Design your dress online, change colours and details, see a live price estimate and get a quotation on WhatsApp.",
+    "Made-to-order dresses, gowns and sarees by designer Roshini Shyama in Kotte, Sri Lanka. Choose a design and colour online, see the starting price and get your quotation on WhatsApp.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
   /** E.164 without "+" */
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "94776344267",
   /** Display phone for tel: links */
   phoneDisplay: "+94 77 634 4267",
-  instagram: "https://instagram.com/noolandmal", // PLACEHOLDER
+  /** Leave empty until the real profile link is confirmed: the button and search data appear once it is set. */
+  instagram: "" as string,
   email: "hello@noolandmal.lk", // PLACEHOLDER
   designer: "Roshini Shyama",
   designerYears: "20+",

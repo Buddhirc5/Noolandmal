@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import { Photo } from "@/components/ui/Photo";
 import Link from "next/link";
 import { Heart, X } from "lucide-react";
 import { useWishlist } from "@/lib/wishlist";
@@ -34,7 +34,7 @@ export function WishlistView({ siteUrl }: { siteUrl: string }) {
         {w.items.map((x) => (
           <li key={x.id} className="card flex items-center gap-4 p-3">
             <Link href={href(x.query, x.slug)} className="relative h-28 w-22 shrink-0 overflow-hidden rounded-[16px] bg-surface-2">
-              {x.image && <Image src={x.image} alt="" fill sizes="88px" className="object-cover object-top" />}
+              {x.image && <Photo src={x.image} alt="" sizes="88px" className="object-cover object-top" />}
             </Link>
             <div className="min-w-0 flex-1">
               <Link href={href(x.query, x.slug)} className="block text-[17px] leading-snug font-semibold text-ink">

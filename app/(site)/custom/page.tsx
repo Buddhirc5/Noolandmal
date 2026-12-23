@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { CustomRequestForm } from "@/components/custom/CustomRequestForm";
+import { pageMeta } from "@/lib/seo";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-export const metadata: Metadata = {
-  title: "Custom request — send us your dream dress",
-  description: "Can't find your dream design? Paste an Instagram or Pinterest link or upload photos. Nool & Mal will quote it on WhatsApp and make it to order in Sri Lanka.",
-  alternates: { canonical: "/custom" },
-};
+export const metadata = pageMeta({
+  title: "Custom dress from a photo or Pinterest link",
+  description: "Send a photo, screenshot or link of the dress you want. We reply on WhatsApp with ideas and a quotation, then make it to your measurements in Sri Lanka.",
+  path: "/custom",
+});
 
 export default function CustomPage() {
   return (

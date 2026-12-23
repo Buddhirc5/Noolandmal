@@ -19,6 +19,15 @@ export async function getGuestId(): Promise<string | null> {
   return v && GUEST_RE.test(v) ? v : null;
 }
 
+/** The visitor's anonymous id, created the first time they do something worth remembering. */
+export async function ensureGuestId(): Promise<string> {
+  const have = await getGuestId();
+  if (have) return have;
+  const id = crypto.randomUUID();
+  (await cookies()).set(GUEST_COOKIE, id, { path: "/", httpOnly: true, sameSite: "lax", secure: env.isProd, maxAge: 60 * 60 * 24 * 365 });
+  return id;
+}
+
 export const accountsEnabled = Boolean(env.supabaseUrl && env.supabaseAnonKey);
 
 export async function getUser(): Promise<SessionUser | null> {
@@ -35,12 +44,11 @@ export async function getUser(): Promise<SessionUser | null> {
 
 /** Returns the admin identity (email or "local-admin") or null. */
 export async function getAdmin(): Promise<string | null> {
-  if (useSupabase && accountsEnabled) {
-    const u = await getUser();
-    return u && env.adminEmails.includes(u.email) ? u.email : null;
-  }
   const token = (await cookies()).get(ADMIN_COOKIE)?.value;
-  return readToken(token) === "local-admin" ? "local-admin" : null;
+  if (readToken(token) === "local-admin") return "local-admin";
+  if (!useSupabase || !accountsEnabled) return null;
+  const u = await getUser();
+  return u && env.adminEmails.includes(u.email) ? u.email : null;
 }
 
 export async function requireAdmin(): Promise<string> {
@@ -55,7 +63,6 @@ export async function adminOrNull() {
 }
 
 export async function localAdminLogin(password: string): Promise<boolean> {
-  if (useSupabase) return false;
   const expected = env.adminPassword || (env.isProd ? "" : "admin");
   if (!expected || password !== expected) return false;
   (await cookies()).set(ADMIN_COOKIE, signToken("local-admin", 60 * 60 * 12), {

@@ -12,7 +12,7 @@ export default async function Image({ params }: { params: Promise<{ code: string
   const code = normalizeCode((await params).code);
   const config = await getConfiguration(code);
   const bundle = config ? await getDesignBundleById(config.design_id) : null;
-  if (!config || !bundle) return ogCard({ eyebrow: "Nool & Mal", title: "Made-to-order dresses", subtitle: "Colombo, Sri Lanka" });
+  if (!config || !bundle) return ogCard({ eyebrow: "Nool & Mal", title: "Made-to-order dresses", subtitle: "Kotte, Sri Lanka" });
   return ogCard({
     eyebrow: `Design ${config.code}`,
     title: bundle.design.name,

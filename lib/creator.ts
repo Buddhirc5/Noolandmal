@@ -1,8 +1,7 @@
 import { z } from "zod";
-import { phoneField } from "./phone";
+import { phoneField } from "./phone-schema";
+import { FOLLOWER_RANGES, PLATFORMS } from "./creator-options";
 
-export const PLATFORMS = ["Instagram", "TikTok", "YouTube", "Facebook"] as const;
-export const FOLLOWER_RANGES = ["1,000 – 5,000", "5,000 – 20,000", "20,000 – 100,000", "100,000+"] as const;
 export const CREATOR_STATUSES = ["new", "approved", "declined", "posted"] as const;
 export type CreatorStatus = (typeof CREATOR_STATUSES)[number];
 

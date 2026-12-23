@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { logEvent } from "@/lib/server/orders";
-import { getGuestId } from "@/lib/server/auth";
+import { ensureGuestId } from "@/lib/server/auth";
 import { rateLimit } from "@/lib/server/rate-limit";
 
 const schema = z.object({ type: z.string().regex(/^[a-z_]{3,40}$/), code: z.string().max(12).optional(), path: z.string().max(200).optional() });
@@ -17,6 +17,6 @@ export async function POST(req: Request) {
     return new NextResponse(null, { status: 400 });
   }
   if (!parsed.success) return new NextResponse(null, { status: 400 });
-  await logEvent(parsed.data.type, parsed.data.code ?? null, await getGuestId(), { path: parsed.data.path });
+  await logEvent(parsed.data.type, parsed.data.code ?? null, await ensureGuestId(), { path: parsed.data.path });
   return new NextResponse(null, { status: 204 });
 }

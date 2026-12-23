@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
-import Image from "next/image";
+import { Photo } from "@/components/ui/Photo";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { site } from "@/config/site";
+import { pageMeta } from "@/lib/seo";
 import { waLink } from "@/lib/whatsapp";
 
-export const metadata: Metadata = {
-  title: "Contact & studio location",
-  description: `Visit the Nool & Mal studio at ${site.studio.street}, ${site.studio.city}, or message us on WhatsApp ${site.phoneDisplay}. Studio visits by appointment.`,
-  alternates: { canonical: "/contact" },
-};
+export const metadata = pageMeta({
+  title: "Contact & studio in Kotte",
+  description: `Visit the Nool & Mal studio at ${site.studio.street}, ${site.studio.city}, by appointment, or message us on WhatsApp at ${site.phoneDisplay}.`,
+  path: "/contact",
+});
 
 export default function Contact() {
   const embed = `https://maps.google.com/maps?q=${site.studio.lat},${site.studio.lng}&z=16&output=embed`;
@@ -32,7 +32,7 @@ export default function Contact() {
           </a>
           <Link href="/designer" className="card lift flex items-center gap-4 p-6">
             <span className="relative size-16 shrink-0 overflow-hidden rounded-full bg-surface">
-              <Image src="/brand/roshini-shyama.webp" alt="" fill sizes="64px" className="object-cover object-top" />
+              <Photo src="/brand/roshini-shyama.webp" alt="" sizes="64px" className="object-cover object-top" />
             </span>
             <span>
               <span className="block text-[13px] text-muted">Designer</span>

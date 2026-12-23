@@ -25,7 +25,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
                 </span>
               </button>
             </h3>
-            <div id={`faq-${i}`} role="region" className={`grid transition-[grid-template-rows] duration-400 ease-out ${on ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+            <div id={`faq-${i}`} inert={!on} className={`grid transition-[grid-template-rows] duration-400 ease-out ${on ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
               <div className="overflow-hidden">
                 <p className={`px-6 pb-6 text-[15px] leading-7 text-muted transition-opacity duration-300 ${on ? "opacity-100" : "opacity-0"}`}>{f.a}</p>
               </div>

@@ -1,8 +1,9 @@
 "use client";
-import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Photo } from "@/components/ui/Photo";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { HERO_SIZES } from "@/lib/photo-sizes";
 import { cn } from "@/lib/format";
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -16,7 +17,7 @@ export function SwipeGallery({
   onIndex,
   className,
   aspect = "aspect-[4/5]",
-  sizes = "(max-width: 1024px) 100vw, 55vw",
+  sizes = HERO_SIZES,
 }: {
   images: string[];
   alt: string;
@@ -52,10 +53,18 @@ export function SwipeGallery({
     el.scrollTo({ left: index * el.clientWidth, behavior: "smooth" });
   }, [index]);
 
-  // a new photo set (colour / version change) starts at the first photo
-  useEffect(() => {
-    track.current?.scrollTo({ left: 0 });
-  }, [images]);
+  // a new photo set (colour / version change) starts at the first photo, while the old
+  // photo fades away on top of it
+  const [leaving, setLeaving] = useState<string | null>(null);
+  const showing = useRef({ images, src: images[index] });
+  useLayoutEffect(() => {
+    const last = showing.current;
+    if (last.images !== images) {
+      if (last.src !== images[0]) setLeaving(last.src);
+      track.current?.scrollTo({ left: 0, behavior: "instant" });
+    }
+    showing.current = { images, src: images[Math.min(index, images.length - 1)] };
+  }, [images, index]);
 
   const go = (d: number) => onIndex(Math.max(0, Math.min(images.length - 1, index + d)));
 
@@ -76,10 +85,15 @@ export function SwipeGallery({
             className={cn("relative h-full w-full shrink-0 snap-center snap-always cursor-zoom-in", aspect)}
             aria-label={`Open photo ${i + 1} of ${images.length} full screen`}
           >
-            <Image src={src} alt={`${alt}, photo ${i + 1} of ${images.length}`} fill priority={i === 0} loading={i === 0 ? undefined : "lazy"} quality={70} sizes={sizes} className="object-cover" />
+            <Photo src={src} alt={`${alt}, photo ${i + 1} of ${images.length}`} priority={i === 0}  sizes={sizes} className="object-cover" />
           </button>
         ))}
       </div>
+      {leaving && (
+        <div key={leaving} className={cn("photo-leaving pointer-events-none absolute inset-x-0 top-0 overflow-hidden rounded-[32px]", aspect)} onAnimationEnd={() => setLeaving(null)} aria-hidden>
+          <Photo src={leaving} alt="" sync eager sizes={sizes} className="object-cover" />
+        </div>
+      )}
 
       {images.length > 1 && (
         <>
@@ -88,7 +102,7 @@ export function SwipeGallery({
               <span key={src} className={cn("h-1.5 rounded-full bg-white shadow-[0_0_4px_rgb(0_0_0/0.35)] transition-all duration-300", i === index ? "w-5" : "w-1.5 opacity-60")} />
             ))}
           </div>
-          <span className="pointer-events-none absolute top-4 right-4 rounded-full bg-black/45 px-2.5 py-1 text-[12px] font-medium text-white tabular-nums backdrop-blur" aria-live="polite">
+          <span className="pointer-events-none absolute top-4 right-4 rounded-full bg-black/65 px-2.5 py-1 text-[12px] font-medium text-white tabular-nums backdrop-blur" aria-live="polite">
             {index + 1} / {images.length}
           </span>
           <button type="button" onClick={() => go(-1)} disabled={index === 0} aria-label="Previous photo" className="absolute top-1/2 left-3 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full bg-paper/90 text-ink opacity-0 shadow transition-opacity group-hover/sg:opacity-100 disabled:!opacity-0 lg:flex">
@@ -155,7 +169,7 @@ export function Lightbox({ images, alt, start, onClose }: { images: string[]; al
   }, [start, close, go]);
 
   return createPortal(
-    <div className="fixed inset-0 z-[80] flex flex-col bg-black text-white" role="dialog" aria-modal="true" aria-label={`${alt} photos`}>
+    <div className="fixed inset-0 animate-[fade-in_180ms_ease-out] z-[80] flex flex-col bg-black motion-reduce:animate-none text-white" role="dialog" aria-modal="true" aria-label={`${alt} photos`}>
       <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-4 pt-[max(env(safe-area-inset-top),12px)] pb-2">
         <span className="rounded-full bg-white/10 px-3 py-1 text-[13px] tabular-nums" aria-live="polite">
           {index + 1} / {images.length}
@@ -287,7 +301,7 @@ function ZoomSlide({ src, alt, active, near, onZoom }: { src: string; alt: strin
     >
       {!loaded && <span className="absolute top-1/2 left-1/2 size-8 -translate-x-1/2 -translate-y-1/2 animate-spin rounded-full border-2 border-white/25 border-t-white" aria-hidden />}
       <div className={cn("absolute inset-0", animate && "transition-transform duration-300 ease-out")} style={{ transform: `translate3d(${t.x}px, ${t.y}px, 0) scale(${t.s})` }}>
-        <Image src={src} alt={alt} fill sizes="100vw" quality={85} draggable={false} loading={near ? "eager" : "lazy"} onLoad={() => setLoaded(true)} className={cn("pointer-events-none object-contain transition-opacity duration-300", loaded ? "opacity-100" : "opacity-0")} />
+        <Photo src={src} alt={alt} sizes="100vw" draggable={false} eager={near} onLoad={() => setLoaded(true)} className={cn("pointer-events-none object-contain transition-opacity duration-300", loaded ? "opacity-100" : "opacity-0")} />
       </div>
     </div>
   );

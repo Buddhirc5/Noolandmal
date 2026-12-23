@@ -5,7 +5,7 @@ import { requireAdmin } from "@/lib/server/auth";
 import { getOrder, ServiceError } from "@/lib/server/orders";
 import { addExpense, createManualOrder, deleteExpense, markReceived, recordPayment, removePayment, saveMeasurements } from "@/lib/server/studio";
 import { EXPENSE_CATEGORIES, MEASUREMENT_FIELDS } from "@/lib/types";
-import { phoneField } from "@/lib/phone";
+import { phoneField } from "@/lib/phone-schema";
 
 type Result = { ok: true; message?: string; data?: unknown } | { ok: false; error: string };
 const fail = (e: unknown): Result => ({

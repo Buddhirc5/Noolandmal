@@ -11,7 +11,7 @@ import { loadSettings } from "@/lib/server/catalog";
 import { ORDER_STATUSES, type Design, type DesignRegion, type Order, type Settings } from "@/lib/types";
 import { normalizePhone } from "@/lib/format";
 import { ensureCustomer } from "@/lib/server/customers";
-import { optionalPhoneField } from "@/lib/phone";
+import { optionalPhoneField } from "@/lib/phone-schema";
 
 type Result = { ok: true; message?: string; data?: unknown } | { ok: false; error: string };
 const fail = (e: unknown): Result => ({ ok: false, error: e instanceof ServiceError || e instanceof UploadError || e instanceof z.ZodError ? (e instanceof z.ZodError ? e.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ") : e.message) : "Unexpected error" });

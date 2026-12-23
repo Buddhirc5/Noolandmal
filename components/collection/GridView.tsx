@@ -1,12 +1,13 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { CARD_SIZES, TILE_SIZES } from "@/lib/photo-sizes";
 import { cn } from "@/lib/format";
 
 type View = "small" | "large";
 const KEY = "nm_grid_view";
 
 /** Two-per-row small tiles (default) or large cards; remembered on this device. */
-export function GridView({ count, children }: { count: number; children: React.ReactNode }) {
+export function GridView({ count, controls, children }: { count: number; controls?: React.ReactNode; children: React.ReactNode }) {
   const [view, setView] = useState<View>("small");
   useEffect(() => {
     try {
@@ -14,6 +15,12 @@ export function GridView({ count, children }: { count: number; children: React.R
       if (v === "small" || v === "large") setView(v);
     } catch {}
   }, []);
+  // large cards need sharper photos than small tiles
+  const grid = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const s = view === "large" ? CARD_SIZES : TILE_SIZES;
+    grid.current?.querySelectorAll("source, picture > img").forEach((el) => el.getAttribute("sizes") !== s && el.setAttribute("sizes", s));
+  }, [view, children]);
   const choose = (v: View) => {
     setView(v);
     try {
@@ -22,10 +29,12 @@ export function GridView({ count, children }: { count: number; children: React.R
   };
   return (
     <>
-      <div className="mt-8 flex items-center justify-between gap-3">
+      <div className="mt-6 flex items-center justify-between gap-3">
         <p className="text-sm text-muted" aria-live="polite">
           {count} design{count === 1 ? "" : "s"}
         </p>
+        <div className="flex items-center gap-2">
+        {controls}
         <div className="flex rounded-full bg-surface p-1" role="radiogroup" aria-label="Layout">
           {(["small", "large"] as const).map((v) => (
             <button
@@ -52,8 +61,9 @@ export function GridView({ count, children }: { count: number; children: React.R
             </button>
           ))}
         </div>
+        </div>
       </div>
-      <div data-view={view} className={cn("group/tiles mt-4 grid", view === "small" ? "grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4" : "gap-5 sm:grid-cols-2 lg:grid-cols-3")}>
+      <div ref={grid} data-view={view} className={cn("group/tiles mt-4 grid", view === "small" ? "grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4" : "gap-5 sm:grid-cols-2 lg:grid-cols-3")}>
         {children}
       </div>
     </>

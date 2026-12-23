@@ -4,7 +4,7 @@ import { getGuestId, getUser } from "@/lib/server/auth";
 import { listDesignCards, loadCatalog } from "@/lib/server/catalog";
 import { colorHex } from "@/lib/colors";
 import { formatDate, lkrRange } from "@/lib/format";
-import Image from "next/image";
+import { Photo } from "@/components/ui/Photo";
 import { photosFor } from "@/lib/photos";
 import { StatusBadge } from "@/components/admin/StatusBadge";
 import type { Configuration, Order } from "@/lib/types";
@@ -41,7 +41,7 @@ export async function MyDesigns() {
         const cover = card ? photosFor({ design: card.design, regions: card.regions }, { version: c.selections.version ?? null, colors: c.selections.colors }).images[0] : undefined;
         return (
           <article key={c.id} className="card flex gap-4 p-4">
-            <div className="relative h-28 w-20 shrink-0 overflow-hidden rounded-[16px] bg-surface-2">{cover && <Image src={cover} alt="" fill sizes="80px" className="object-cover" />}</div>
+            <div className="relative h-28 w-20 shrink-0 overflow-hidden rounded-[16px] bg-surface-2">{cover && <Photo src={cover} alt="" sizes="80px" className="object-cover" />}</div>
             <div className="min-w-0 text-sm">
               <p className="font-mono text-xs text-muted">{c.code}</p>
               <p className="font-semibold text-green-900">{card?.design.name ?? c.design_slug}</p>

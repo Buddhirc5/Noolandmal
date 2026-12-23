@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Faq } from "@/components/ui/Faq";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { JsonLd, faqLd } from "@/components/JsonLd";
 import { faqs } from "@/data/faq";
 
-export const metadata: Metadata = {
-  title: "FAQ — custom dresses, prices, timing and payment",
-  description: "Answers about made-to-order dresses at Nool & Mal: cost, tailoring time, measurements, payment by bank transfer, delivery in Sri Lanka and alterations.",
-  alternates: { canonical: "/faq" },
-};
+export const metadata = pageMeta({
+  title: "FAQ: prices, timing, measurements & payment",
+  description: "Answers about made-to-order dresses at Nool & Mal: what they cost, how long they take, how we measure you, how to pay and where we deliver.",
+  path: "/faq",
+});
 
 export default function FaqPage() {
   return (

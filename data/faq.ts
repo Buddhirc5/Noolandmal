@@ -13,7 +13,7 @@ export const faqs: { q: string; a: string; home?: boolean }[] = [
   },
   {
     q: "Do I need an account?",
-    a: "No. You can design, get a code and request a quote on WhatsApp as a guest. An optional account simply keeps your saved designs and orders in one place across devices.",
+    a: "No. You can design, get a code and request a quote on WhatsApp as a guest. Your code opens your saved design on any phone or computer.",
     home: true,
   },
   {
@@ -23,7 +23,7 @@ export const faqs: { q: string; a: string; home?: boolean }[] = [
   },
   {
     q: "How are measurements taken?",
-    a: "After your advance is confirmed, book a slot at our Kotte studio (or request a home visit in Colombo for a small fee). We take your measurements in person for the best fit, and schedule a fitting before finishing. Can't come in? Choose your size from our size chart at /size-guide or send us your measurements.",
+    a: "After your advance is confirmed, book a slot at our Kotte studio. We take your measurements in person for the best fit, and schedule a fitting before finishing. Can't come in? Choose your size from our size chart at /size-guide or send us your measurements.",
   },
   {
     q: "Do I need to come in for measurements every time?",

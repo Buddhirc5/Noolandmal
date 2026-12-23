@@ -1,18 +1,18 @@
-import type { Metadata } from "next";
-import Image from "next/image";
+import { pageMeta } from "@/lib/seo";
+import { Photo } from "@/components/ui/Photo";
 import Link from "next/link";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { Accent } from "@/components/ui/Accent";
 import { CountUp } from "@/components/motion/CountUp";
-import { JsonLd } from "@/components/JsonLd";
+import { BUSINESS_ID, DESIGNER_ID, JsonLd } from "@/components/JsonLd";
 import { site, testimonials } from "@/config/site";
 
-export const metadata: Metadata = {
-  title: `${site.designer} — designer & founder`,
-  description: `Meet ${site.designer}, the designer behind Nool & Mal: ${site.designerYears} years of dressmaking and ${site.designerPieces} pieces made for customers across Sri Lanka.`,
-  alternates: { canonical: "/designer" },
-  openGraph: { images: [{ url: "/brand/roshini-shyama.webp", width: 1000, height: 1094, alt: site.designer }] },
-};
+export const metadata = pageMeta({
+  title: `${site.designer}, dress designer in Kotte, Sri Lanka`,
+  description: `Meet ${site.designer}, the designer who cuts and sews every Nool & Mal piece: ${site.designerYears} years of dressmaking and ${site.designerPieces} pieces made for customers.`,
+  path: "/designer",
+  image: { url: "/brand/roshini-shyama.webp", width: 1000, height: 1094, alt: site.designer },
+});
 
 const img = (slug: string, view: string) => `/catalog/${slug}/${view}.webp`;
 
@@ -27,7 +27,7 @@ export default function Designer() {
       <section className="container-x pt-10 md:pt-16">
         <div className="grid items-center gap-10 md:grid-cols-[0.95fr_1.05fr] md:gap-16">
           <div className="relative aspect-[1000/1094] overflow-hidden rounded-[32px] bg-surface" data-reveal="scale">
-            <Image src="/brand/roshini-shyama.webp" alt={`${site.designer} in the Nool & Mal studio`} fill priority sizes="(max-width: 768px) 100vw, 45vw" className="object-cover" />
+            <Photo src="/brand/roshini-shyama.webp" alt={`${site.designer} in the Nool & Mal studio`} priority sizes="(max-width: 768px) 100vw, 45vw" className="object-cover" />
           </div>
           <div>
             <p className="eyebrow">The designer</p>
@@ -55,7 +55,7 @@ export default function Designer() {
             <Accent text="Twenty years, *six thousand* pieces" />
           </h2>
           <p>
-            {site.designer.split(" ")[0]} learned to sew as a girl and has never really stopped. Over two decades she has made more than 6,000 pieces — each one cut to a single customer&apos;s measurements, never from a production line.
+            {site.designer.split(" ")[0]} has been sewing for more than twenty years, and has made more than 6,000 pieces — each one cut to a single customer&apos;s measurements, never from a production line.
           </p>
           <p>
             That experience shows in the details customers keep coming back for: a bodice that sits flat without pulling, a drape that falls the same way on both sides, pearls and lace placed by hand so they stay put through a long evening.
@@ -70,7 +70,7 @@ export default function Designer() {
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4" data-reveal-stagger>
           {[img("blush-draped-chiffon-gown", "detail"), img("pearl-organza-midi-dress", "detail"), img("champagne-lace-high-neck-saree", "detail"), img("navy-sequin-fan-party-dress", "detail")].map((src, i) => (
             <div key={src} className={`relative aspect-[3/4] overflow-hidden rounded-[24px] bg-surface-2 ${i % 2 ? "md:mt-12" : ""}`}>
-              <Image src={src} alt="" fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover" />
+              <Photo src={src} alt="" sizes="(max-width: 768px) 50vw, 25vw" className="object-cover" />
             </div>
           ))}
         </div>
@@ -106,11 +106,12 @@ export default function Designer() {
         data={{
           "@context": "https://schema.org",
           "@type": "Person",
+          "@id": DESIGNER_ID,
           name: site.designer,
           jobTitle: "Fashion designer and dressmaker",
           image: `${site.url}/brand/roshini-shyama.webp`,
           url: `${site.url}/designer`,
-          worksFor: { "@type": "Organization", name: site.name, url: site.url },
+          worksFor: { "@id": BUSINESS_ID },
           workLocation: { "@type": "Place", address: { "@type": "PostalAddress", streetAddress: site.studio.street, addressLocality: site.studio.city, addressCountry: "LK" } },
         }}
       />

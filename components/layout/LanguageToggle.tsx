@@ -1,15 +1,12 @@
 "use client";
-import { useRouter } from "next/navigation";
-import { useTransition } from "react";
 import { site, type Locale } from "@/config/site";
-import { LOCALE_COOKIE, LOCALE_NAMES } from "@/lib/i18n";
-import { useLocale, useT } from "@/components/I18nProvider";
+import { LOCALE_NAMES } from "@/lib/i18n";
+import { useLocale, useSetLocale, useT } from "@/components/I18nProvider";
 
 export function LanguageToggle({ className, dark = false }: { className?: string; dark?: boolean }) {
   const locale = useLocale();
   const t = useT();
-  const router = useRouter();
-  const [pending, start] = useTransition();
+  const setLocale = useSetLocale();
   return (
     <div className={`inline-flex rounded-full border p-0.5 text-xs ${dark ? "border-white/20 bg-white/5" : "border-line bg-paper"} ${className ?? ""}`} role="group" aria-label={t("lang.label")}>
       {site.locales.map((l: Locale) => (
@@ -18,11 +15,7 @@ export function LanguageToggle({ className, dark = false }: { className?: string
           type="button"
           lang={l}
           aria-pressed={l === locale}
-          disabled={pending}
-          onClick={() => {
-            document.cookie = `${LOCALE_COOKIE}=${l}; path=/; max-age=31536000; samesite=lax`;
-            start(() => router.refresh());
-          }}
+          onClick={() => setLocale(l)}
           // on English pages, draw "සිංහල / தமிழ்" with the phone's own font so the
           // Sinhala and Tamil web fonts (~180 KB) aren't downloaded for two words
           style={l !== "en" && locale === "en" ? { fontFamily: "system-ui, sans-serif" } : undefined}

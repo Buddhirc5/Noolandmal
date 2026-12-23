@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
-import Image from "next/image";
+import { pageMeta } from "@/lib/seo";
+import { Photo } from "@/components/ui/Photo";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { loadSettings } from "@/lib/server/catalog";
 
-export const metadata: Metadata = {
-  title: "How it works — from design to fitting",
-  description: "How ordering a made-to-order dress from Nool & Mal works: choose a design, get a WhatsApp quote, pay an advance, get measured, and collect your dress.",
-  alternates: { canonical: "/how-it-works" },
-};
+export const revalidate = 3600;
+export const metadata = pageMeta({
+  title: "How ordering a made-to-order dress works",
+  description: "Choose a design, get a WhatsApp quotation, pay the advance, get measured and collect your dress: how ordering from Nool & Mal works, step by step.",
+  path: "/how-it-works",
+});
 
 const img = (slug: string, view: string) => `/catalog/${slug}/${view}.webp`;
 
@@ -34,7 +35,7 @@ export default async function HowItWorks() {
               <p className="mt-3 max-w-xl text-[16px] leading-7 text-muted">{d}</p>
             </div>
             <div className="relative order-1 aspect-[4/3] overflow-hidden rounded-[22px] bg-surface-2 md:order-2">
-              <Image src={src} alt="" fill sizes="(max-width: 768px) 100vw, 340px" className="object-cover object-top" />
+              <Photo src={src} alt="" sizes="(max-width: 768px) 100vw, 340px" className="object-cover object-top" />
             </div>
           </li>
         ))}

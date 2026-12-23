@@ -1,17 +1,18 @@
-import type { Metadata } from "next";
-import Image from "next/image";
+import { Photo } from "@/components/ui/Photo";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Faq } from "@/components/ui/Faq";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { referral, site } from "@/config/site";
 import { lkr } from "@/lib/format";
+import { pageMeta } from "@/lib/seo";
 import { waLink } from "@/lib/whatsapp";
 
-export const metadata: Metadata = {
+export const revalidate = 3600;
+export const metadata = pageMeta({
   title: "Refer a friend",
-  description: `Share your Nool & Mal referral code: your friend gets ${lkr(referral.friendDiscount)} off their first made-to-order piece, and you get ${lkr(referral.reward)} off your next one.`,
-  alternates: { canonical: "/refer" },
-};
+  description: "Share your Nool & Mal referral code: a friend gets money off their first made-to-order dress, and you get credit towards your next one.",
+  path: "/refer",
+});
 
 export default function Refer() {
   const steps = [
@@ -30,7 +31,7 @@ export default function Refer() {
       <PageHeader eyebrow="Refer a friend" title={`Share the love, *both* save`} sub={`Your friend gets ${lkr(referral.friendDiscount)} off their first piece. You get ${lkr(referral.reward)} off your next one.`} />
       <div className="mx-auto mt-12 grid max-w-5xl items-center gap-8 md:grid-cols-2">
         <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] bg-surface" data-reveal="scale">
-          <Image src="/gallery/blush-plum-leaf-gown/front.webp" alt="A finished blush satin gown from the studio" fill priority sizes="(max-width: 768px) 100vw, 45vw" className="object-cover object-top" />
+          <Photo src="/gallery/blush-plum-leaf-gown/front.webp" alt="A finished blush satin gown from the studio" priority sizes="(max-width: 768px) 100vw, 45vw" className="object-cover object-top" />
         </div>
         <div>
         <ol className="space-y-4" data-reveal-stagger>

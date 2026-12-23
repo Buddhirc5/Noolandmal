@@ -5,11 +5,12 @@ import { parsePhone } from "@/lib/phone";
 import { PromoField, type AppliedPromo } from "@/components/ui/PromoField";
 import { PhoneHint } from "@/components/ui/PhoneHint";
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { Photo } from "@/components/ui/Photo";
 import { Loader2, X } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { colorHex, colorName } from "@/lib/colors";
 import { buildWhatsAppLink, type WaLang } from "@/lib/whatsapp";
+import { DEVICE_KEYS, readLocal, writeLocal } from "@/lib/device-store";
 import { lkr, formatDate } from "@/lib/format";
 import { useLocale } from "@/components/I18nProvider";
 import type { Catalog, DesignBundle, PriceResult, Selections } from "@/lib/types";
@@ -50,6 +51,13 @@ export function QuoteDialog({
   const [saved, setSaved] = useState<Saved | null>(null);
   const [savedFor, setSavedFor] = useState<string>("");
   const [copied, setCopied] = useState<"code" | "link" | null>(null);
+
+  // remembered on this phone only, to save typing next time
+  useEffect(() => {
+    const me = readLocal<{ name?: string; phone?: string }>(DEVICE_KEYS.me);
+    if (typeof me?.name === "string") setName(me.name.slice(0, 80));
+    if (typeof me?.phone === "string") setPhone(me.phone.slice(0, 24));
+  }, []);
 
   const fingerprint = JSON.stringify(selections) + price.total;
   // a new configuration needs a new code
@@ -94,6 +102,8 @@ export function QuoteDialog({
         return;
       }
       setSaved(data);
+      writeLocal(DEVICE_KEYS.me, { name: name.trim(), phone: phone.trim() });
+      writeLocal(DEVICE_KEYS.draft(design.slug), null);
       setSavedFor(fingerprint);
     } catch {
       setError("You seem to be offline. Please check your connection and try again.");
@@ -150,7 +160,7 @@ export function QuoteDialog({
       ref={ref}
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
-      className="m-auto max-h-[92dvh] w-[min(560px,calc(100vw-24px))] overflow-y-auto rounded-[32px] bg-paper p-0 text-ink shadow-2xl backdrop:bg-ink/40 backdrop:backdrop-blur-sm"
+      className="sheet m-auto max-h-[92dvh] w-[min(560px,calc(100vw-24px))] overflow-y-auto rounded-[32px] bg-paper p-0 text-ink shadow-2xl backdrop:bg-ink/50"
       aria-labelledby="quote-title"
     >
       <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-paper/95 px-5 py-4 backdrop-blur">
@@ -165,7 +175,7 @@ export function QuoteDialog({
       <div className="p-5">
         {/* Summary card */}
         <div className="flex gap-4 rounded-[22px] bg-surface p-3">
-          <div className="relative h-32 w-24 shrink-0 overflow-hidden rounded-[16px] bg-paper">{photo && <Image src={photo} alt="" fill sizes="96px" className="object-cover" />}</div>
+          <div className="relative h-32 w-24 shrink-0 overflow-hidden rounded-[16px] bg-paper">{photo && <Photo src={photo} alt="" sizes="96px" className="object-cover" />}</div>
           <div className="min-w-0 text-sm">
             <p className="font-semibold text-ink">{fullName}</p>
             <ul className="mt-1 space-y-0.5 text-xs leading-5 text-muted">
@@ -192,7 +202,7 @@ export function QuoteDialog({
         {!saved ? (
           <form onSubmit={submit} className="mt-5 space-y-4">
             <p className="text-sm leading-6 text-muted">
-              We&apos;ll save your design and give you a code. Then tap WhatsApp to send it. We&apos;ll talk through fabric, details, colour availability and your date, then send your final quotation.
+              We&apos;ll save your design and give you a code. Then tap WhatsApp to send it. We&apos;ll talk through any extra details, colour availability and your date, then send your final quotation.
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
@@ -263,7 +273,7 @@ export function QuoteDialog({
               </button>
             </div>
             <p className="mt-5 text-xs leading-5 text-muted">
-              Saved to <Link href="/account" className="text-green-700 underline underline-offset-2">My designs</Link> on this device. Log in to keep it across devices. You can re-open it any time at{" "}
+              Saved to <Link href="/account" className="text-green-700 underline underline-offset-2">My designs</Link> on this device. You can re-open it any time at{" "}
               <span className="whitespace-nowrap text-ink">/d/{saved.code}</span>.
             </p>
           </div>

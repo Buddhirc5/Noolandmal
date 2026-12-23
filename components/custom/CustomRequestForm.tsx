@@ -2,9 +2,10 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, Plus, X } from "lucide-react";
-import { BUDGETS, customRequestSchema, MAX_PHOTOS, MAX_PHOTO_BYTES, MAX_TOTAL_BYTES, type CustomRequestInput } from "@/lib/custom-request";
+import type { CustomRequestInput } from "@/lib/custom-request";
+import { BUDGETS, MAX_PHOTOS, MAX_PHOTO_BYTES, MAX_TOTAL_BYTES } from "@/lib/custom-request-options";
+import { lazyResolver } from "@/lib/lazy-resolver";
 import { compressImage } from "@/lib/compress";
 import { buildWhatsAppLink, type WaLang } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
@@ -25,6 +26,11 @@ interface Done {
   values: CustomRequestInput;
 }
 
+const resolver = lazyResolver<CustomRequestInput>(async () => {
+  const [{ zodResolver }, { customRequestSchema }] = await Promise.all([import("@hookform/resolvers/zod"), import("@/lib/custom-request")]);
+  return zodResolver(customRequestSchema);
+});
+
 export function CustomRequestForm() {
   const locale = useLocale();
   const [photos, setPhotos] = useState<Photo[]>([]);
@@ -42,7 +48,7 @@ export function CustomRequestForm() {
     watch,
     setValue,
     formState: { errors, isSubmitting },
-  } = useForm<CustomRequestInput>({ resolver: zodResolver(customRequestSchema), defaultValues: { occasion: "", budget: "", neededBy: "", referenceUrl: "", notes: "", sizeNotes: "" } });
+  } = useForm<CustomRequestInput>({ resolver, defaultValues: { occasion: "", budget: "", neededBy: "", referenceUrl: "", notes: "", sizeNotes: "" } });
 
   useEffect(() => () => photos.forEach((p) => URL.revokeObjectURL(p.url)), [photos]);
   useEffect(() => {

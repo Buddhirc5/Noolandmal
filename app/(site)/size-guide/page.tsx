@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { SizeFinder } from "@/components/customiser/SizeFinder";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { howToMeasure, sizeChart, toInches } from "@/data/size-chart";
+import { pageMeta } from "@/lib/seo";
 import { waLink } from "@/lib/whatsapp";
 
-export const metadata: Metadata = {
-  title: "Women's size chart",
-  description: "Nool & Mal women's size chart from XS to 3XL — bust, waist and hip in centimetres and inches, with how to measure yourself at home.",
-  alternates: { canonical: "/size-guide" },
-};
+export const metadata = pageMeta({
+  title: "Size chart & size finder for women",
+  description: "Enter your bust, waist and hip in centimetres or inches to find your size. Includes our XS to 3XL women's chart and how to measure yourself at home.",
+  path: "/size-guide",
+});
 
 const cols = [
   ["bust", "Bust"],
@@ -26,7 +27,11 @@ export default function SizeGuide() {
         sub="Body measurements for our standard sizes. Every piece is still checked at your fitting, so a centimetre or two either way is fine."
       />
 
-      <div className="mx-auto mt-12 max-w-4xl" data-reveal>
+      <div className="mx-auto mt-10 max-w-4xl">
+        <SizeFinder />
+      </div>
+
+      <div className="mx-auto mt-8 max-w-4xl" data-reveal>
         <div className="card overflow-hidden p-0">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[560px] text-left text-[15px]">

@@ -1,16 +1,16 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { site } from "@/config/site";
-import { getT } from "@/lib/i18n-server";
+import { T } from "@/components/T";
+import { landings } from "@/data/landings";
 import { LanguageToggle } from "./LanguageToggle";
 
 /** Dark footer revealed from under the page on desktop, with a giant wordmark (ceynk.lk style). */
-export async function Footer() {
-  const t = await getT();
-  const cols = [
-    { title: t("footer.shop"), links: [["/collection", t("nav.collection")], ["/custom", t("nav.custom")], ["/pricing", t("nav.pricing")], ["/guides", "Guides"]] },
-    { title: t("footer.help"), links: [["/how-it-works", t("nav.how")], ["/faq", t("nav.faq")], ["/size-guide", "Size chart"], ["/track", t("nav.track")], ["/contact", "Contact"]] },
-    { title: t("footer.company"), links: [["/designer", site.designer], ["/gallery", "Gallery"], ["/refer", "Refer a friend"], ["/creators", "Creator programme"], ["/terms", "Terms"], ["/privacy", "Privacy"], ["/account", t("nav.account")]] },
+export function Footer() {
+  const cols: { title: React.ReactNode; links: [string, React.ReactNode][] }[] = [
+    { title: <T k="footer.shop" />, links: [["/collection", "All designs"], ...landings.map((l): [string, React.ReactNode] => [`/dresses/${l.slug}`, l.nav]), ["/custom", <T key="c" k="nav.custom" />], ["/pricing", <T key="p" k="nav.pricing" />]] },
+    { title: <T k="footer.help" />, links: [["/guides", "Guides"], ["/how-it-works", <T key="k" k="nav.how" />], ["/faq", <T key="k" k="nav.faq" />], ["/size-guide", "Size chart"], ["/track", <T key="k" k="nav.track" />], ["/contact", "Contact"]] },
+    { title: <T k="footer.company" />, links: [["/designer", site.designer], ["/gallery", "Gallery"], ["/refer", "Refer a friend"], ["/creators", "Creator programme"], ["/terms", "Terms"], ["/privacy", "Privacy"], ["/account", <T key="k" k="nav.account" />]] },
   ];
   return (
     <footer className="z-0 overflow-hidden bg-ink text-white md:sticky md:bottom-0">
@@ -33,14 +33,16 @@ export async function Footer() {
             <a className="btn bg-pink px-5 text-white hover:bg-orchid" href={`https://wa.me/${site.whatsappNumber}`} target="_blank" rel="noopener noreferrer">
               WhatsApp {site.phoneDisplay}
             </a>
+            {site.instagram && (
             <a className="btn border border-white/20 px-5 text-white hover:bg-white/10" href={site.instagram} target="_blank" rel="noopener noreferrer">
               Instagram
             </a>
+            )}
           </div>
         </div>
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
-          {cols.map((c) => (
-            <div key={c.title}>
+          {cols.map((c, i) => (
+            <div key={i}>
               <h2 className="text-[12px] font-medium tracking-[0.16em] text-white/50 uppercase">{c.title}</h2>
               <ul className="mt-4 space-y-3 text-[15px]">
                 {c.links.map(([href, label]) => (

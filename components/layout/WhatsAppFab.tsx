@@ -13,6 +13,7 @@ export function WhatsAppFab() {
   return (
     <a
       href={href}
+      style={{ viewTransitionName: "wa-fab" }}
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => navigator.sendBeacon?.("/api/events", JSON.stringify({ type: "whatsapp_enquiry_click", path: pathname }))}

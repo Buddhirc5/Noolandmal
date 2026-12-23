@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import Image from "next/image";
+import { pageMeta } from "@/lib/seo";
+import { Photo } from "@/components/ui/Photo";
 import { ReelStack, type Reel } from "@/components/creators/ReelStack";
 import { CreatorForm } from "@/components/creators/CreatorForm";
 import { Faq } from "@/components/ui/Faq";
@@ -9,11 +9,12 @@ import { JsonLd } from "@/components/JsonLd";
 import { creatorProgram as cp, site } from "@/config/site";
 import { listDesignCards } from "@/lib/server/catalog";
 
-export const metadata: Metadata = {
-  title: "Creator programme — wear it, film it",
+export const revalidate = 3600;
+export const metadata = pageMeta({
+  title: "Creator programme",
   description: `Creators with ${cp.minFollowers} followers get ${cp.discountPercent}% off a made-to-order Nool & Mal piece for one honest video of ${cp.videoLength}. No scripts, no view targets.`,
-  alternates: { canonical: "/creators" },
-};
+  path: "/creators",
+});
 
 const views = (slug: string, list = ["front", "angle", "detail", "back"]) => list.map((v) => `/catalog/${slug}/${v}.webp`);
 const md = (v: string) => `/catalog/pleated-midi-dress/${v}/front.webp`;
@@ -113,7 +114,7 @@ export default async function Creators() {
             <p className="relative mt-4 max-w-xs text-[17px] leading-7 text-white/80">off your made-to-order piece — any design, any colour.</p>
           </div>
           <div className="relative min-h-[220px] overflow-hidden rounded-[32px] bg-surface md:col-span-2">
-            <Image src="/catalog/satin-halter-a-line-gown/colours/maroon.webp" alt="" fill sizes="(max-width: 768px) 100vw, 66vw" className="object-cover object-[50%_20%]" />
+            <Photo src="/catalog/satin-halter-a-line-gown/colours/maroon.webp" alt="" sizes="(max-width: 768px) 100vw, 66vw" className="object-cover object-[50%_20%]" />
             <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/25 to-transparent" />
             <div className="relative max-w-sm p-8 text-white">
               <h3 className="text-[1.5rem] leading-tight font-semibold tracking-[-0.02em]">Featured by Nool &amp; Mal</h3>
@@ -181,7 +182,7 @@ export default async function Creators() {
               Takes less than a minute. We reply on WhatsApp — if it&apos;s a fit, we&apos;ll help you choose your piece and book your measurements.
             </p>
             <div className="relative mt-8 hidden aspect-[4/5] overflow-hidden rounded-[28px] bg-surface md:block">
-              <Image src="/catalog/navy-sequin-fan-party-dress/front.webp" alt="" fill sizes="40vw" className="object-cover object-top" />
+              <Photo src="/catalog/navy-sequin-fan-party-dress/front.webp" alt="" sizes="40vw" className="object-cover object-top" />
             </div>
           </div>
           <div className="card p-6 sm:p-8">

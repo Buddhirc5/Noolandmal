@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import Image from "next/image";
+import { pageMeta } from "@/lib/seo";
+import { Photo } from "@/components/ui/Photo";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -8,11 +8,12 @@ import { listDesignCards, loadCatalog } from "@/lib/server/catalog";
 import { categories, site } from "@/config/site";
 import { lkr } from "@/lib/format";
 
-export const metadata: Metadata = {
-  title: "Pricing & quotes — how much a custom dress costs in Sri Lanka",
-  description: "Nool & Mal starting prices for made-to-order dresses, gowns, sarees and tops in Sri Lanka. Colours cost nothing extra; fabric, details and dates are confirmed in one final WhatsApp quotation.",
-  alternates: { canonical: "/pricing" },
-};
+export const revalidate = 3600;
+export const metadata = pageMeta({
+  title: "Dress prices in LKR and how quotations work",
+  description: "Starting prices for every Nool & Mal dress, gown, saree and set in Sri Lankan rupees, plus how your final WhatsApp quotation, advance and delivery work.",
+  path: "/pricing",
+});
 
 export default async function Pricing() {
   const [cards, c] = await Promise.all([listDesignCards(), loadCatalog()]);
@@ -61,7 +62,7 @@ export default async function Pricing() {
                   <li key={x.design.id} className="border-b border-black/5 last:border-0">
                     <Link href={`/collection/${x.design.slug}`} className="flex items-center gap-4 px-4 py-3 transition-colors hover:bg-surface-2 sm:px-6">
                       <span className="relative h-16 w-12 shrink-0 overflow-hidden rounded-[12px] bg-surface-2">
-                        {x.design.images[0] && <Image src={x.design.images[0]} alt="" fill sizes="48px" className="object-cover object-top" />}
+                        {x.design.images[0] && <Photo src={x.design.images[0]} alt="" sizes="48px" className="object-cover object-top" />}
                       </span>
                       <span className="min-w-0 flex-1 text-[15px] leading-snug font-medium text-ink">{x.design.name}</span>
                       <span className="shrink-0 text-[15px] text-ink tabular-nums">{lkr(x.design.base_price)}</span>

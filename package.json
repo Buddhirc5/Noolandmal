@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "photos": "node scripts/build-photos.mjs",
+    "dev": "npm run photos && next dev",
+    "build": "npm run photos && next build",
     "start": "next start",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",

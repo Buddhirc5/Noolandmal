@@ -28,7 +28,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
         &ldquo;
       </span>
       <div className="grid min-h-[10rem] items-center">
-        <blockquote key={i} className="animate-crossfade text-[1.55rem] leading-[1.25] font-semibold tracking-[-0.02em] text-ink sm:text-[2rem]" aria-live="polite">
+        <blockquote key={i} className="animate-crossfade text-[1.55rem] leading-[1.25] font-semibold tracking-[-0.02em] text-ink sm:text-[2rem]" aria-live={paused ? "polite" : "off"}>
           {q.quote}
         </blockquote>
       </div>
